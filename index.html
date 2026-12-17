@@ -27,7 +27,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* Controls */
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;padding:2px 2px 6px}
-.ctl .lab{margin-right:-4px}  /* a label sits close to its switch, so Upload screenshot stays on the same line */
+.ctl .pair{display:inline-flex;align-items:center;gap:6px}  /* a label and its switch wrap together */
+.ctl .lab{margin-right:0}  /* a label sits close to its switch, so Upload screenshot stays on the same line */
 .ctl .seg+.lab{margin-left:4px}
 .ctl .lab{font-size:13px;color:var(--soft)}
 .seg{display:flex;background:var(--muted);border-radius:7px;padding:3px;gap:2px;position:relative;--thumb:color-mix(in srgb,var(--ink) 14%,var(--bg))}  /* the chosen box: a darker shade */
@@ -64,6 +65,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .shot:disabled,.bar button:disabled{box-shadow:var(--key-down);color:var(--soft);opacity:.6;cursor:default}
 .read .msg{flex:1 1 20em}
 .read.busy{opacity:.55;transition:opacity .15s}
+.read[hidden]{display:none}
 .read{font-size:13px;background:var(--muted);border-radius:8px;padding:6px 8px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .read button{height:32px;padding:0 12px;border:1px solid var(--input);border-radius:16px;background:var(--bg);font-weight:600}
 .read .x{border:0;background:transparent;margin-left:auto;font-weight:400;color:var(--soft)}
@@ -331,6 +333,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
 /* the text-size keys sit on the same tray, set off by a thin line; the chosen size stays pressed down */
 /* A thin line between key groups on the tray, like the one after the A keys. */
 .keys .ksep{align-self:center;width:1px;height:16px;margin:0 3px;background:light-dark(rgb(0 0 0/.12),rgb(255 255 255/.12))}
+.keys .gh.bidkey{border:0}  /* no button border, like the other keys */
 .keys .gh.bidkey svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}  /* the gavel of the Bid row */
 .keys .gh.bidkey[aria-pressed="true"],.keys .gh.bidkey[aria-pressed="true"]:hover{transform:translateY(1px);box-shadow:var(--key-down);background:#d06a0a;color:#fff;animation:none}  /* on: bright amber key, white gavel */
 .keys .gh.bidkey[aria-pressed="false"]:not(:hover){color:color-mix(in srgb,var(--soft) 65%,transparent)}
@@ -524,12 +527,12 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
 </script>
 <main>
 <div class="ctl">
-  <span class="lab">Players</span>
-  <div class="seg" id="count" role="group" aria-label="Number of players"></div>
-  <span class="lab" title="How many turns ahead to plan">Turns</span>
-  <div class="seg" id="ahead" role="group" aria-label="How many turns ahead to plan"></div>
-  <span class="lab" title="Moves side by side: a is the one Make move plays; b and c switch on and off; a closes while b or c is on">Move</span>
-  <div class="seg multi" id="plans" role="group" aria-label="Moves side by side"></div>
+  <span class="pair"><span class="lab">Players</span>
+  <div class="seg" id="count" role="group" aria-label="Number of players"></div></span>
+  <span class="pair"><span class="lab" title="How many turns ahead to plan">Turns</span>
+  <div class="seg" id="ahead" role="group" aria-label="How many turns ahead to plan"></div></span>
+  <span class="pair"><span class="lab" title="Moves side by side: a is the one Make move plays; b and c switch on and off; a closes while b or c is on">Move</span>
+  <div class="seg multi" id="plans" role="group" aria-label="Moves side by side"></div></span>
   <span class="grow"></span>
   <label class="you" id="you" hidden>I am <select id="you-sel" aria-label="Which faction I am"></select></label>
   <button type="button" class="shot" id="shot">Upload screenshot</button>
@@ -1266,6 +1269,9 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
     useFormula(formulaSrc());
     document.querySelector("main").classList.toggle("fresh", !st.rivals);
     drawControls(); drawGrid(); drawSummary(); syncShot();
+    // Columns snap to the edge of the row names (which stay put), not to the table's own edge, where they'd hide under them.
+    const names = document.querySelector("#rows .l");
+    if (names) document.querySelector(".scroll").style.scrollPaddingLeft = `${names.offsetWidth}px`;
     // The page widens to fit the table (its own width, plus the card's and page's padding).
     // The glide runs at about the same speed whatever the change (2 → 7 players takes longer than 3 → 4).
     const body = document.body, need = $("grid").offsetWidth + 64;
