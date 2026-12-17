@@ -447,7 +447,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
         <li><b>Same game</b> until <b>New game</b>: same factions, columns stay put, stars and structure bonus never go down.</li>
         <li><b>now / move:</b> the numbers now, and what a move changes (+1, −1). <b>Final</b> is the score after it, with the leader's lead over the next player, and how far you are behind the player just above you.</li>
         <li><b>Turns 2–3:</b> turns played in order, Final after all. A 6th star ends the game: later turns don't count, and if someone has 6 now, every move is off. <b>Make move</b> plays the 1st.</li>
-        <li><b>Move a b c</b> (beside Turns): <b>b</b> and <b>c</b> each switch on and off, different moves beside the first (<b>move a</b>), each with its own Final in the same row, under its own boxes. The <b>×</b> on a move's name closes it. While b or c is on, <b>a</b> closes move a and the next one becomes move a; on its own, <b>Clear move</b> empties it. <b>Make move</b> plays move a.</li>
+        <li><b>Move a b c</b> (beside Turns): each letter switches a move on and off, side by side, each with its own Final under its own boxes. A closed move keeps its numbers: open it again and it's as you left it. <b>Make move</b> plays the first open move.</li>
         <li><b>Bid:</b> typed once, taken off the score. The <b>Bid</b> key at the top (the gavel, beside ƒ) hides it.</li>
         <li><b>ƒ Build your calculator:</b> your own score formula (combat cards, combat wins, lakes…); the ƒ key keeps changing colour while it is in use, Score stays the game's own score (to check against the game), a ƒ+ row under it shows how far your formula moves it, and Final is the total.</li>
         <!-- <li><b>What do I need?</b> (under the table): what it takes to pass a rival, and Scratch sums.</li> -->
@@ -531,7 +531,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
   <div class="seg" id="count" role="group" aria-label="Number of players"></div></span>
   <span class="pair"><span class="lab" title="How many turns ahead to plan">Turns</span>
   <div class="seg" id="ahead" role="group" aria-label="How many turns ahead to plan"></div></span>
-  <span class="pair"><span class="lab" title="Moves side by side: a is the one Make move plays; b and c switch on and off; a closes while b or c is on">Move</span>
+  <span class="pair"><span class="lab" title="Moves side by side: each switches on and off and keeps its numbers; Make move plays the first one open">Move</span>
   <div class="seg multi" id="plans" role="group" aria-label="Moves side by side"></div></span>
   <span class="grow"></span>
   <label class="you" id="you" hidden>I am <select id="you-sel" aria-label="Which faction I am"></select></label>
@@ -927,11 +927,13 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
     $("bid-btn").setAttribute("aria-pressed", !st.noBid);
     $("bid-btn").title = st.noBid ? "Bid row off: no bids in this game (press to turn on)" : "Bid row on: bids count in the score (press to turn off)";
     $("plans").innerHTML = SERIES.map((x, k) => {
-      const on = slots().includes(k), l = x.toLowerCase();
-      // a can be closed while b or c is open (the next one becomes a); on its own, Clear move empties it instead.
-      const alone = !k && series() === 1;
-      const tip = k ? `${on ? "Close" : "Open"} move ${l}${on ? "" : " beside move a, as a copy of it"}`
-        : alone ? "move a: the one Make move plays (Clear move empties it)" : `Close move a: move ${letter(1)} becomes move a`;
+      // Each is an on/off switch. A closed move's numbers are put aside, so it opens again as it was. The last open move
+      // can't close (Clear move empties it); Make move plays the first open one.
+      const on = slots().includes(k), l = x.toLowerCase(), alone = on && series() === 1;
+      const kept = !on && active().some((p) => p.park?.[k]), first = letter(0);
+      const tip = alone ? `move ${l}: the only move open (Clear move empties it)`
+        : on ? `Close move ${l}: its numbers are kept, and come back when you open it again`
+        : kept ? `Open move ${l} again, as you left it` : `Open move ${l} beside move ${first}, as a copy of it`;
       return `<button type="button" data-plan="${k}" aria-pressed="${on}"${alone ? " disabled" : ""} title="${tip}">${l}</button>`;
     }).join("");
     // "I am": yours is the first column. After a screenshot it lists that game's factions; typing by hand,
@@ -1285,7 +1287,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
   const discordText = () => {
     const P = active().filter((p) => p.faction);
     const fins = Array.from({ length: series() }, (_, b) => P.map((p) => score(after(p, steps(), b))));
-    const heads = ["Faction", "Score", ...(series() > 1 ? SERIES.slice(0, series()).map((_, b) => (b ? `Final ${letter(b)}` : "Final")) : ["Final"])];
+    const heads = ["Faction", "Score", ...(series() > 1 ? SERIES.slice(0, series()).map((_, b) => (letter(b) !== "a" ? `Final ${letter(b)}` : "Final")) : ["Final"])];
     const rows = P.map((p, i) => [p.faction, String(scoreStd(p.now)), ...fins.map((f) => String(f[i]))]);
     const w = heads.map((h, c) => Math.max(h.length, ...rows.map((r) => r[c].length)));
     const line = (r) => r.map((v, c) => (c ? v.padStart(w[c]) : v.padEnd(w[c]))).join("  ").trimEnd();
@@ -1446,42 +1448,55 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
     for (const p of active()) {
       p.now = after(p, 1); p.move = p.more?.shift() || zero();
       p.alts = Array.from({ length: series() - 1 }, () => structuredClone(plan(p)));
+      delete p.park;  // closed moves were ways from the old "now"
     }
   }));
-  // Plan b or c (k 1, 2) opens in its place beside move a, as a copy of it: change only what differs.
+  // The open plans, in order, back into a player: the first is p.move and p.more, the others p.alts.
+  const setPlans = (p, list) => {
+    p.move = list[0][0]; p.more = list[0].slice(1);
+    if (list.length > 1) p.alts = list.slice(1); else delete p.alts;
+  };
+  const allPlans = (p) => Array.from({ length: series() }, (_, b) => plan(p, b));
+  const setSlots = (sl) => {
+    if (sl.length > 1) st.series = sl.length; else delete st.series;
+    if (sl.some((x, i) => x !== i)) st.slots = sl; else delete st.slots;  // a, b, c in order needs no list
+  };
+  // Move a, b or c (k 0, 1, 2) opens in its place: as it was when it was closed, else as a copy of the first open move.
   const openPlan = (k) => {
     const sl = slots();
     if (morphing || sl.includes(k)) return;
     const at = sl.filter((x) => x < k).length;  // its position among the open plans
     enterAfter(() => act(() => {
-      for (const p of active()) { const alts = Array.from({ length: series() - 1 }, (_, b) => plan(p, b + 1)); alts.splice(at - 1, 0, structuredClone(plan(p))); p.alts = alts; }
-      st.slots = [...sl.slice(0, at), k, ...sl.slice(at)];
-      st.series = st.slots.length;
+      for (const p of active()) {
+        const list = allPlans(p), back = p.park?.[k];
+        list.splice(at, 0, back ? back.slice(0, steps()).concat(Array.from({ length: Math.max(0, steps() - back.length) }, zero)) : structuredClone(list[0]));
+        setPlans(p, list);
+        if (p.park) { delete p.park[k]; if (!Object.keys(p.park).length) delete p.park; }
+      }
+      setSlots([...sl.slice(0, at), k, ...sl.slice(at)]);
     }));
   };
-  // Closing a plan (its toggle, or the × on its name): the ones after it move up (closing move a makes move b the one Make move plays).
+  // Closing a move (its switch, or the × on its name) puts its numbers aside; the others keep their letters.
   const closePlan = (gone) => {
-    if (morphing) return;
+    if (morphing || series() < 2) return;
+    const k = slots()[gone];
     leaveThen(([b]) => b === gone, () => act(() => {
       for (const p of active()) {
-        const left = Array.from({ length: series() }, (_, b) => plan(p, b)).filter((_, b) => b !== gone);
-        p.move = left[0][0]; p.more = left[0].slice(1); p.alts = left.slice(1);
+        const list = allPlans(p);
+        p.park = { ...p.park, [k]: structuredClone(list[gone]) };
+        setPlans(p, list.filter((_, b) => b !== gone));
       }
-      const sl = slots().filter((_, b) => b !== gone);
-      if (gone === 0) sl[0] = 0;  // the next plan becomes move a; the others keep their letters
-      if (sl.length > 1) { st.series = sl.length; st.slots = sl; } else { delete st.series; delete st.slots; for (const p of st.players) delete p.alts; }
+      setSlots(slots().filter((_, b) => b !== gone));
     }));
   };
   $("plans").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-plan]");
     if (!b || b.disabled) return;
-    const k = Number(b.dataset.plan);
-    if (k === 0) { if (series() > 1) closePlan(0); return; }
-    const at = slots().indexOf(k);
-    if (at > 0) closePlan(at); else openPlan(k);
+    const k = Number(b.dataset.plan), at = slots().indexOf(k);
+    if (at >= 0) closePlan(at); else openPlan(k);
   });
   $("parts").addEventListener("click", (e) => { const x = e.target.closest(".unplan"); if (x) closePlan(Number(x.dataset.b)); });
-  $("clear").addEventListener("click", () => act(() => { for (const p of active()) { p.move = zero(); delete p.more; if (p.alts) p.alts = []; } }));
+  $("clear").addEventListener("click", () => act(() => { for (const p of active()) { p.move = zero(); delete p.more; delete p.park; if (p.alts) p.alts = []; } }));
   $("undo").addEventListener("click", () => { if (undo.length) { st = undo.pop(); chg.clear(); drawAll(); } });
   // New game: a clean table with the same setup (player count, moves ahead, series); Undo brings the old game back.
   $("new-game").addEventListener("click", () => {
@@ -2881,7 +2896,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
     if (!intIn(o?.rivals, 1, MAX_RIVALS) || !Array.isArray(o.players) || o.players.length !== MAX_RIVALS + 1) return null;
     const t = { rivals: o.rivals };
     for (const [k, lo, hi] of [["steps", 1, 3], ["series", 1, MAX_SERIES], ["made", 0, 999]]) if (intIn(o[k], lo, hi)) t[k] = o[k];
-    if (t.series > 1 && Array.isArray(o.slots) && o.slots.length === t.series && o.slots[0] === 0 && o.slots.every((v, i) => intIn(v, 0, 2) !== undefined && (!i || v > o.slots[i - 1]))) t.slots = o.slots;
+    if (Array.isArray(o.slots) && o.slots.length === (t.series || 1) && o.slots.every((v, i) => intIn(v, 0, 2) !== undefined && (!i || v > o.slots[i - 1]))) t.slots = o.slots;
     for (const k of ["formula", "scratch"]) if (typeof o[k] === "string") t[k] = o[k].slice(0, 2000);
     syncRows(t.formula);  // the formula's own rows, so their numbers are kept too
     if (FACTIONS.includes(o.meFaction)) t.meFaction = o.meFaction;
