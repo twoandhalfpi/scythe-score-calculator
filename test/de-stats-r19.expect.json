@@ -1,0 +1,10 @@
+{
+  "note": "Made-up DE Stats, round 19: updates tier, stars, coins and resources",
+  "order": ["Saxony", "Polania", "Rusviet", "Crimea"],
+  "players": [
+    {"faction": "Saxony", "tier": 2, "stars": 4, "coins": 22, "res": 6},
+    {"faction": "Polania", "tier": 3, "stars": 3, "coins": 18, "res": 7},
+    {"faction": "Rusviet", "tier": 1, "stars": 5, "coins": 26, "res": 6},
+    {"faction": "Crimea", "tier": 3, "stars": 2, "coins": 31, "res": 6}
+  ]
+}

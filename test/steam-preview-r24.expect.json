@@ -1,0 +1,8 @@
+{
+  "note": "Real Steam game (player names painted out): Score Preview, round 24, Details off",
+  "players": [
+    {"faction": "Crimea", "tier": 2, "stars": 3, "terr": 10, "res": 6, "coins": 23, "bonus": 6},
+    {"faction": "Saxony", "tier": 2, "stars": 4, "terr": 9, "res": 0, "coins": 16, "bonus": 2},
+    {"faction": "Rusviet", "tier": 1, "stars": 2, "terr": 5, "res": 4, "coins": 2, "bonus": 0}
+  ]
+}

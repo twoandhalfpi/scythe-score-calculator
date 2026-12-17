@@ -1,0 +1,12 @@
+{
+  "note": "Made-up Steam Score Preview, round 14, Details off",
+  "players": [
+    {"faction": "Nordic", "tier": 3, "stars": 3, "terr": 9, "res": 10, "coins": 28, "bonus": 6},
+    {"faction": "Crimea", "tier": 2, "stars": 4, "terr": 8, "res": 8, "coins": 33, "bonus": 4},
+    {"faction": "Albion", "tier": 2, "stars": 3, "terr": 10, "res": 6, "coins": 25, "bonus": 2},
+    {"faction": "Saxony", "tier": 1, "stars": 4, "terr": 7, "res": 12, "coins": 30, "bonus": 9},
+    {"faction": "Polania", "tier": 3, "stars": 2, "terr": 6, "res": 4, "coins": 22, "bonus": 0},
+    {"faction": "Togawa", "tier": 2, "stars": 2, "terr": 7, "res": 10, "coins": 18, "bonus": 4},
+    {"faction": "Rusviet", "tier": 1, "stars": 3, "terr": 8, "res": 8, "coins": 27, "bonus": 2}
+  ]
+}

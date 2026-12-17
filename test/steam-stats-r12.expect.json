@@ -1,0 +1,13 @@
+{
+  "note": "Made-up Steam Stats, mid-game (bots): updates tier, coins and resources; stars are drawn there and not read",
+  "order": ["Albion", "Nordic", "Rusviet", "Togawa", "Crimea", "Saxony", "Polania"],
+  "players": [
+    {"faction": "Albion", "tier": 2, "coins": 21, "res": 6},
+    {"faction": "Nordic", "tier": 2, "coins": 17, "res": 7},
+    {"faction": "Rusviet", "tier": 1, "coins": 25, "res": 5},
+    {"faction": "Togawa", "tier": 2, "coins": 14, "res": 6},
+    {"faction": "Crimea", "tier": 3, "coins": 30, "res": 6},
+    {"faction": "Saxony", "tier": 1, "coins": 12, "res": 5},
+    {"faction": "Polania", "tier": 3, "coins": 23, "res": 7}
+  ]
+}

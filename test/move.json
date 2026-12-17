@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "note": "A move that drops your tier (▼ in Final), takes a territory from Player 2 and adds a star; shows Score, Final and Δ.",
+  "p": [
+    {"n": "You", "f": "Rusviet", "a": {"tier": 2, "stars": 4, "terr": 12, "res": 13, "coins": 31, "bonus": 4}, "m": {"tier": -1, "terr": 1, "stars": 1}},
+    {"n": "Player 2", "f": "Polania", "a": {"tier": 2, "stars": 5, "terr": 11, "res": 20, "coins": 40, "bonus": 4}, "m": {"terr": -1}},
+    {"n": "Player 3", "f": "Crimea", "a": {"tier": 2, "stars": 3, "terr": 9, "res": 6, "coins": 28, "bonus": 2}}
+  ]
+}

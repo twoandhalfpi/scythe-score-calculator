@@ -1,0 +1,12 @@
+{
+  "note": "Made-up DE Score Preview, Details off, round 18: 7 factions, tiers I to III",
+  "players": [
+    {"faction": "Albion", "tier": 2, "stars": 2, "terr": 7, "res": 8, "coins": 18, "bonus": 4},
+    {"faction": "Nordic", "tier": 1, "stars": 3, "terr": 5, "res": 6, "coins": 22, "bonus": 2},
+    {"faction": "Rusviet", "tier": 3, "stars": 2, "terr": 6, "res": 10, "coins": 15, "bonus": 0},
+    {"faction": "Togawa", "tier": 2, "stars": 1, "terr": 8, "res": 4, "coins": 20, "bonus": 6},
+    {"faction": "Crimea", "tier": 1, "stars": 3, "terr": 4, "res": 12, "coins": 25, "bonus": 2},
+    {"faction": "Saxony", "tier": 2, "stars": 3, "terr": 6, "res": 6, "coins": 14, "bonus": 4},
+    {"faction": "Polania", "tier": 3, "stars": 2, "terr": 5, "res": 8, "coins": 19, "bonus": 6}
+  ]
+}

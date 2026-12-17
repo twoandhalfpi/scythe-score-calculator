@@ -1,0 +1,9 @@
+{
+  "note": "Real Steam game (player names painted out): Stats, round 15, gold stars beside some numbers; updates tier, coins and resources",
+  "order": ["Nordic", "Crimea", "Saxony"],
+  "players": [
+    {"faction": "Nordic", "tier": 1, "coins": 24, "res": 6},
+    {"faction": "Crimea", "tier": 2, "coins": 17, "res": 1},
+    {"faction": "Saxony", "tier": 1, "coins": 8, "res": 10}
+  ]
+}

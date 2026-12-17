@@ -1,0 +1,10 @@
+{
+  "note": "BGA player boards (phone), round 5, cropped to the boards with names, avatars and ratings painted over: updates tier, stars, coins and resources",
+  "order": ["Nordic", "Rusviet", "Crimea", "Saxony"],
+  "players": [
+    {"faction": "Nordic", "tier": 1, "stars": 0, "coins": 6, "res": 0},
+    {"faction": "Rusviet", "tier": 1, "stars": 0, "coins": 6, "res": 5},
+    {"faction": "Crimea", "tier": 1, "stars": 0, "coins": 8, "res": 3},
+    {"faction": "Saxony", "tier": 1, "stars": 0, "coins": 6, "res": 1}
+  ]
+}

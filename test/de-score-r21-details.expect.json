@@ -1,0 +1,12 @@
+{
+  "note": "Made-up DE Score Preview, Details on, round 21: 7 factions, tiers I and II",
+  "players": [
+    {"faction": "Albion", "tier": 2, "stars": 4, "terr": 9, "res": 6, "coins": 31, "bonus": 6},
+    {"faction": "Nordic", "tier": 1, "stars": 3, "terr": 7, "res": 10, "coins": 28, "bonus": 4},
+    {"faction": "Rusviet", "tier": 2, "stars": 4, "terr": 8, "res": 12, "coins": 24, "bonus": 4},
+    {"faction": "Togawa", "tier": 1, "stars": 2, "terr": 10, "res": 8, "coins": 33, "bonus": 2},
+    {"faction": "Crimea", "tier": 1, "stars": 5, "terr": 6, "res": 4, "coins": 26, "bonus": 6},
+    {"faction": "Saxony", "tier": 2, "stars": 3, "terr": 11, "res": 8, "coins": 22, "bonus": 9},
+    {"faction": "Polania", "tier": 1, "stars": 4, "terr": 8, "res": 14, "coins": 30, "bonus": 4}
+  ]
+}

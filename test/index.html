@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scythe Score Calculator: test samples</title>
+<style>
+  body{font:15px system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color-scheme:light dark}
+  h1{font-size:18px}h2{font-size:15px;margin-top:20px}
+  li{margin:4px 0}small{color:GrayText}
+</style>
+</head>
+<body>
+<h1>Test samples</h1>
+<p><b>These samples are made for testing.</b> Their screenshots, notes and expected values may not match the latest changes to the calculator.</p>
+<p>Each link opens the calculator with a sample. It replaces the table in this browser (Undo brings yours back).
+Run it from a local server, for example <code>python3 -m http.server 8000</code> in the project folder; links don't work from a file:// page.</p>
+
+<h2>Screenshots: read, fill and check</h2>
+<p><small>Made-up games drawn from DE's own screen parts and digits, with bots only (the real Steam games are listed below). The page reads the screenshot as if pasted, then compares the table with <code>name.expect.json</code> and shows a green ✓ or the wrong values in red.</small></p>
+<ul>
+  <li><a href="../?test=de-score-r18">de-score-r18</a> <small>DE Score Preview, Details off, 7 factions, tiers I to III</small> · <a href="de-score-r18.png">image</a></li>
+  <li><a href="../?test=de-score-r21-details">de-score-r21-details</a> <small>DE Score Preview, Details on, tiers I and II, two-digit territories</small> · <a href="de-score-r21-details.png">image</a></li>
+  <li><a href="../?test=de-score-r23-final">de-score-r23-final</a> <small>DE Score Preview, end of game: Saxony reaches 6 stars, level with Albion at 107</small> · <a href="de-score-r23-final.png">image</a></li>
+  <li><a href="../?test=de-score-r18-4p">de-score-r18-4p</a> <small>DE Score Preview, 4 players</small> · <a href="de-score-r18-4p.png">image</a></li>
+  <li><a href="../?test=de-stats-r19">de-stats-r19</a> <small>DE Stats: tier, stars, coins, resources</small> · <a href="de-stats-r19.png">image</a></li>
+  <li><a href="../?test=steam-preview-r14">steam-preview-r14</a> <small>Steam Score Preview, Details off</small> · <a href="steam-preview-r14.png">image</a></li>
+  <li><a href="../?test=steam-preview-r9-details">steam-preview-r9-details</a> <small>Steam Score Preview, Details on, tiers I to III</small> · <a href="steam-preview-r9-details.png">image</a></li>
+  <li><a href="../?test=bga-preview-tutorial">bga-preview-tutorial</a> <small>BGA Score preview from the tutorial, cropped to the table (no player names)</small> · <a href="bga-preview-tutorial.png">image</a></li>
+  <li><a href="../?test=bga-boards-r5">bga-boards-r5</a> <small>BGA player boards (phone), round 5: tier, stars, coins, resources (names painted over)</small> · <a href="bga-boards-r5.png">image</a></li>
+  <li><a href="../?test=steam-stats-r12">steam-stats-r12</a> <small>Steam Stats, mid-game: tier, coins, resources (stars aren't read)</small> · <a href="steam-stats-r12.png">image</a></li>
+</ul>
+
+<h2>Real Steam games</h2>
+<p><small>Two games played on Steam, at 2000 px wide, with the player names painted out.</small></p>
+<ul>
+  <li><a href="../?test=steam-preview-r24-details">steam-preview-r24-details</a> <small>Score Preview, round 24, Details on, 3 players</small> · <a href="steam-preview-r24-details.png">image</a></li>
+  <li><a href="../?test=steam-preview-r24">steam-preview-r24</a> <small>Score Preview, round 24, Details off</small> · <a href="steam-preview-r24.png">image</a></li>
+  <li><a href="../?test=steam-stats-r24">steam-stats-r24</a> <small>Stats, round 24, gold stars beside some numbers: tier, coins, resources</small> · <a href="steam-stats-r24.png">image</a></li>
+  <li><a href="../?test=steam-preview-r15">steam-preview-r15</a> <small>Score Preview, round 15, Details off, red digits</small> · <a href="steam-preview-r15.png">image</a></li>
+  <li><a href="../?test=steam-preview-r15-details">steam-preview-r15-details</a> <small>Score Preview, round 15, Details on</small> · <a href="steam-preview-r15-details.png">image</a></li>
+  <li><a href="../?test=steam-stats-r15">steam-stats-r15</a> <small>Stats, round 15, gold stars beside some numbers: tier, coins, resources</small> · <a href="steam-stats-r15.png">image</a></li>
+</ul>
+
+<h2>By hand: a Score Preview, then Stats</h2>
+<p><small>Reload the calculator, drop the first image, then the second.</small></p>
+<ul>
+  <li><a href="de-score-r18-4p.png">de-score-r18-4p</a>, then <a href="de-stats-r19.png">de-stats-r19</a> <small>Polania fills 6 resources (3 pairs), then Stats corrects it to 7.</small></li>
+  <li><a href="steam-preview-r9-details.png">steam-preview-r9-details</a>, then <a href="steam-stats-r12.png">steam-stats-r12</a> <small>tier, coins and resources change; stars stay.</small></li>
+  <li><a href="steam-preview-r24-details.png">steam-preview-r24-details</a>, <a href="steam-preview-r24.png">steam-preview-r24</a>, then <a href="steam-stats-r24.png">steam-stats-r24</a> <small>Crimea's coins go from 23 to 26.</small></li>
+  <li><a href="steam-preview-r15.png">steam-preview-r15</a>, <a href="steam-preview-r15-details.png">steam-preview-r15-details</a>, then <a href="steam-stats-r15.png">steam-stats-r15</a> <small>Crimea's resources go from 0 to 1.</small></li>
+</ul>
+
+<h2>Table states: fill directly</h2>
+<ul>
+  <li><a href="../?load=move">move</a> <small>a move with a tier drop and a territory taken</small></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "note": "Made-up DE Score Preview, Details off, round 23: Saxony reaches 6 stars, level with Albion at 107",
+  "players": [
+    {"faction": "Albion", "tier": 3, "stars": 4, "terr": 9, "res": 10, "coins": 30, "bonus": 6},
+    {"faction": "Nordic", "tier": 2, "stars": 5, "terr": 8, "res": 8, "coins": 26, "bonus": 4},
+    {"faction": "Rusviet", "tier": 2, "stars": 4, "terr": 10, "res": 12, "coins": 28, "bonus": 2},
+    {"faction": "Togawa", "tier": 3, "stars": 3, "terr": 11, "res": 6, "coins": 24, "bonus": 4},
+    {"faction": "Crimea", "tier": 1, "stars": 4, "terr": 7, "res": 12, "coins": 35, "bonus": 2},
+    {"faction": "Saxony", "tier": 3, "stars": 6, "terr": 9, "res": 8, "coins": 20, "bonus": 9},
+    {"faction": "Polania", "tier": 2, "stars": 5, "terr": 8, "res": 10, "coins": 31, "bonus": 6}
+  ]
+}

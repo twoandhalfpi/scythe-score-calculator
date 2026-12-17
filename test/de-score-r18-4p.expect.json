@@ -1,0 +1,9 @@
+{
+  "note": "Made-up DE Score Preview, round 18, 4 players (bots): paste this, then de-stats-r19. Polania has 7 resources but the Score Preview shows 3 pairs, so it fills 6; Stats sets 7",
+  "players": [
+    {"faction": "Saxony", "tier": 2, "stars": 4, "terr": 8, "res": 6, "coins": 19, "bonus": 4},
+    {"faction": "Polania", "tier": 3, "stars": 3, "terr": 7, "res": 6, "coins": 15, "bonus": 6},
+    {"faction": "Rusviet", "tier": 1, "stars": 5, "terr": 9, "res": 6, "coins": 23, "bonus": 2},
+    {"faction": "Crimea", "tier": 3, "stars": 2, "terr": 6, "res": 6, "coins": 27, "bonus": 2}
+  ]
+}

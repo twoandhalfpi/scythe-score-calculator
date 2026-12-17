@@ -1,0 +1,7 @@
+{
+  "note": "BGA Score preview from the tutorial, cropped to the table (no player names)",
+  "players": [
+    {"faction": "Saxony", "tier": 1, "stars": 0, "terr": 2, "res": 4, "coins": 5, "bonus": 0},
+    {"faction": "Nordic", "tier": 1, "stars": 0, "terr": 2, "res": 0, "coins": 4, "bonus": 0}
+  ]
+}
