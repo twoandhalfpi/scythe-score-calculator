@@ -1,0 +1,8 @@
+{
+  "note": "Real DE game on Mac (player names painted out): Score, round 3, Details off, 3 players",
+  "players": [
+    {"faction": "Polania", "tier": 1, "stars": 0, "terr": 3, "coins": 3, "bonus": 0},
+    {"faction": "Rusviet", "tier": 1, "stars": 0, "terr": 2, "coins": 6, "bonus": 0},
+    {"faction": "Saxony", "tier": 1, "stars": 0, "terr": 2, "coins": 6, "bonus": 0}
+  ]
+}

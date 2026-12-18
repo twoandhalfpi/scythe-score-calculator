@@ -2,7 +2,7 @@
 
 **Open it:** https://twoandhalfpi.github.io/scythe-score-calculator/
 
-Every player's Scythe score now and after a planned move, with the leader's lead. Fill it from a screenshot (Digital Edition on Steam or Play Store, or Board Game Arena) or by hand.
+Every player's Scythe score now and after a planned move, with the leader's lead. Fill it from a screenshot (the Digital Edition on Steam or in the DE App on phone, tablet or Mac, or Board Game Arena) or by hand.
 
 Part of [Calculus](https://discord.com/oauth2/authorize?client_id=1575264801603584020), a Scythe bot for Discord. An unofficial fan tool, not connected with Stonemaier Games, the Digital Edition's makers or Board Game Arena.
 

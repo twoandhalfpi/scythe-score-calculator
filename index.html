@@ -1528,7 +1528,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
   // is a misread, or another game with the same factions.
   const starsDown = (drops, what = "Stars") => showRead(`<b>${what} went down:</b> ${esc(drops.join("; "))}. ${what} never go${what === "Stars" ? "" : "es"} down, so this screenshot isn't used: `
     + `if it's another game, press <b>New game</b> first; if the table's ${what === "Stars" ? "stars are" : "structure bonus is"} wrong, fix ${what === "Stars" ? "them" : "it"} and paste again. <button type="button" class="x" data-x>Close</button>`);
-  // Every screenshot of a game comes from one place (Steam, the Play Store version or BGA): the first one sets it, and one
+  // Every screenshot of a game comes from one place (Steam, the DE App or BGA): the first one sets it, and one
   // from elsewhere is turned away until New game.
   const otherSource = (from) => {
     if (!from || !st.source || from === st.source) return false;
@@ -1536,7 +1536,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
       + `For another game, press <b>New game</b> first. <button type="button" class="x" data-x>Close</button>`);
     return true;
   };
-  const fill = (rows, meIndex, seen = 0, bga = false, from = "") => {  // from: which game the screenshot is from (Steam, Play Store, BGA)
+  const fill = (rows, meIndex, seen = 0, bga = false, from = "") => {  // from: which game the screenshot is from (Steam, DE App, BGA)
     if (handOnly()) return;  // typed by hand while the screenshot was being read: it isn't used
     if (otherSource(from)) return;
     const notes = [];
@@ -2013,8 +2013,10 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
     const digits = cs.filter((c) => c.n >= 20 && Math.abs(c.h - D) <= tol && c.w / c.h > 0.15 && c.w / c.h < wide);
     const xs = cs.filter((c) => c.n >= 20 && c.h >= 0.6 * D && c.h <= 0.85 * D && c.w / c.h > 0.3 && c.w / c.h < 0.75
       && digits.some((d) => Math.abs(c.y1 - d.y1) <= tol));
-    const feat = (c) => {
-      const nw = Math.max(1, Math.min(GW, Math.floor(c.w * GH / c.h + 0.5))), off = (GW - nw) >> 1;
+    // dn: the glyph drawn one grid cell narrower or wider. A digit a pixel shorter than usual can tip the rounding of its
+    // width, which shifts it a cell on the grid and makes it match no digit: classify tries all three widths.
+    const feat = (c, dn = 0) => {
+      const nw = Math.max(1, Math.min(GW, Math.floor(c.w * GH / c.h + 0.5) + dn)), off = (GW - nw) >> 1;
       const acc = new Float32Array(GH * GW), cnt = new Float32Array(GH * GW);
       for (let y = 0; y < c.h; y++) {
         const ty = Math.floor(y * GH / c.h), row = (c.y0 + y) * W + c.x0;
@@ -2039,13 +2041,16 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
     // comes close to it.
     const steam = shapes === STEAM_SHAPES, loose = steam || shapes === STEAM_REG_SHAPES;  // Stats table; also the Score Preview
     const classify = (c) => {
-      const f = feat(c);
+      const fs = [feat(c), feat(c, -1), feat(c, 1)];
       let ch = "?", d = Infinity;
       const best = {};
       for (const s of shapes) {
-        let e = 0;
-        for (let i = 0; i < f.length; i++) e += Math.abs(f[i] - s.v[i]);
-        e /= f.length;
+        let e = Infinity;
+        for (const f of fs) {
+          let t = 0;
+          for (let i = 0; i < f.length; i++) t += Math.abs(f[i] - s.v[i]);
+          e = Math.min(e, t / f.length);
+        }
         if (!(best[s.ch] <= e)) best[s.ch] = e;
         if (e < d) { d = e; ch = s.ch; }
       }
@@ -2528,9 +2533,12 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
   // recruits, workers, objectives, combat wins. It updates popularity, stars, coins and resources exactly.
   // board: BGA's player boards, read already (pre holds each board's faction and values); only the boards on the
   // screenshot are updated, so a phone screen showing some of them is enough.
-  const readStats = async (worker, bmp, W, H, pre, board = false) => {
+  // ocr: starts the OCR engine when it's needed (null when it can't run yet: the page then asks for its data).
+  const readStats = async (ocr, bmp, W, H, pre, board = false) => {
     let found = board ? [] : pre ? pre.map((r) => r.numbers) : null, names = pre ? pre.map((r) => r.faction) : [];
     if (!found) {
+      const worker = await ocr();
+      if (!worker) return;
       await worker.setParameters({ tessedit_pageseg_mode: "6", tessedit_char_whitelist: "0123456789 " });
       const box = { x: Math.round(W * 0.1), y: Math.round(H * 0.19), w: Math.round(W * 0.9), h: Math.round(H * 0.76) };
       stage(40, 100);
@@ -2572,7 +2580,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
     }
     // Then the same checks in the same order as a Score Preview: typed by hand meanwhile, the source, the same game, stars.
     if (handOnly()) return;  // typed by hand while the screenshot was being read: it isn't used
-    const from = board ? "BGA" : steam ? "Steam" : "Play Store";
+    const from = board ? "BGA" : steam ? "Steam" : "DE App";
     if (otherSource(from)) return;
     // Only the same game: as many players as the table, and every faction already a column (from a Score tab).
     const cols = st.rivals ? active().map((p) => p.faction) : [];
@@ -2610,7 +2618,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
       });
     });
     const src = board ? `BGA player boards <span class="tabicon stats" role="img" aria-label="the list button"></span>${rows.length < cols.length ? ` (${rows.length} of ${cols.length} players)` : ""}`
-      : `${steam ? "Steam" : "Play Store"} Stats <span class="tabicon stats" role="img" aria-label="the list button"></span>`;
+      : `${steam ? "Steam" : "DE App"} Stats <span class="tabicon stats" role="img" aria-label="the list button"></span>`;
     showRead("");
     const since = chg.size ? `${chg.size} changed` : "no change";
     showSource([["Source", src], ["Since last", since],
@@ -2709,7 +2717,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
         }
         if (!whole && st.game && st.shot) {
           const sxSeen = sx0.filter((r) => r.numbers?.length === 15), deSeen = de0.filter((r) => r.numbers?.length >= 12);
-          const from = sxSeen.length >= 2 ? "Steam" : deSeen.length >= 2 ? "Play Store" : "";
+          const from = sxSeen.length >= 2 ? "Steam" : deSeen.length >= 2 ? "DE App" : "";
           // Only rows that look like a Stats table's (a map or side panel can show emblems beside a few numbers).
           const de1 = de0.filter((r) => r.faction && (r.numbers?.length || 0) >= 12), sx1 = sx0.filter((r) => r.faction && r.count >= 10);
           const seenRows = Math.max(de1.length, sx1.length);
@@ -2722,10 +2730,12 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
             return;
           }
         }
+        // The OCR engine starts only when something needs it: the whole screenshot when the page's own readers didn't
+        // read it all, or a later step (a Stats table, a score table) that the page's readers left part of.
         let worker = null, data = { text: "", words: [] }, full = { scale: 1 };
+        const ocr = async () => worker || (worker = await ocrWorker(image));
         if (!whole) {
-          worker = await ocrWorker(image);
-          if (!worker) return;
+          if (!(await ocr())) return;
           await worker.setParameters({ tessedit_pageseg_mode: "3" });
           full = gray(bmp, { x: 0, y: 0, w: W, h: H });
           stage(10, 40);  // the whole screenshot
@@ -2737,14 +2747,14 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
         // Stats tab: long rows of plain numbers (16 each). If one row lost a digit, Tesseract reads the table instead.
         if (de.length >= 2 && de.filter((r) => r.numbers?.length >= 12).length * 2 >= de.length) {
           lastText = `--- DE number reader ---\n${de.map((r) => `${r.faction || "?"}: ${(r.numbers || []).join(" ")}`).join("\n")}${data.text ? `\n--- Whole screenshot ---\n${data.text}` : ""}`;
-          await readStats(worker, bmp, W, H, deStats.length === de.length ? deStats : null);
+          await readStats(ocr, bmp, W, H, deStats.length === de.length ? deStats : null);
           return;
         }
         // Steam's Stats table: its bold digits, 15 numbers a row.
         const sx = whole ? sx0 : steamTable(bmp, W, H, wordsOf(data), full.scale);
         if (sx.length >= 2 && sx.every((r) => r.numbers?.length === 15)) {
           lastText = `--- Steam Stats reader ---\n${sx.map((r) => `${r.faction || "?"}: ${r.numbers.join(" ")}`).join("\n")}${data.text ? `\n--- Whole screenshot ---\n${data.text}` : ""}`;
-          await readStats(worker, bmp, W, H, sx);
+          await readStats(ocr, bmp, W, H, sx);
           return;
         }
         const deRows = pvRows || de.map((r) => {
@@ -2759,6 +2769,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
           : pvRows ? `--- Steam Score Preview reader ---\n${pvRows.map((r) => `${r.faction}: ${pv0.find((q) => q.faction === r.faction && q.numbers?.[0] === r.rank)?.numbers.join(" ") ?? ""}`).join("\n")}`
           : `--- DE number reader ---\n${de.map((r) => r.line).join("\n") || "(nothing)"}`];
         if (box) {
+          if (!(await ocr())) return;
           await worker.setParameters({ tessedit_pageseg_mode: "6" });
           // Normal, inverted, and black-and-white (only the bright digits, no coloured row backgrounds).
           for (const [k, [invert, white, what]] of [[false, 0, ""], [true, 0, ", inverted"], [false, 150, ", black and white"]].entries()) {
@@ -2785,6 +2796,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
         for (const r of rows) if (rows.filter((x) => x.name.toLowerCase() === r.name.toLowerCase()).length > 1) r.name = r.faction;
         // Popularity lost somewhere: read just that column, digits only, one number per row top to bottom.
         if (box?.pop && rows.length >= 2 && rows.some((r) => r.popularity === null)) {
+          if (!(await ocr())) return;
           await worker.setParameters({ tessedit_char_whitelist: "0123456789", tessedit_pageseg_mode: "6" });
           stage(92, 100);
           const col = await worker.recognize(gray(bmp, { x: box.pop.x, y: box.y, w: box.pop.w, h: box.h }).canvas);
@@ -2800,7 +2812,7 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
             }
           });
         }
-        if (rows.length < 2 && /\bSTATS\b/i.test(lastText)) { await readStats(worker, bmp, W, H); return; }
+        if (rows.length < 2 && /\bSTATS\b/i.test(lastText)) { await readStats(ocr, bmp, W, H); return; }
         if (rows.length < 2) {
           // A Stats table the page's own readers saw but couldn't read every row of (a small screenshot): say so,
           // rather than asking for a Score Preview the game may already have.
@@ -2833,8 +2845,8 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
         // Nothing on the screenshot says which row is you: the top row goes in your column until "I am" picks another (kept for this visit).
         // How many score rows the screenshot has: the most "Level" lines any read saw.
         const seen = pvRows ? pvRows.length : Math.max(de.length, ...texts.slice(1).map((t) => lines(t).filter((l) => /\blev/i.test(l)).length));
-        // Steam's and the Play Store version's Score Preview look different, and each has its own reader.
-        fill(rows, me >= 0 ? me : 0, Math.min(seen, MAX_RIVALS + 1), !!bgRows, bgRows ? "BGA" : stRows ? "Steam" : "Play Store");
+        // Steam's and the DE App's Score Preview look different, and each has its own reader.
+        fill(rows, me >= 0 ? me : 0, Math.min(seen, MAX_RIVALS + 1), !!bgRows, bgRows ? "BGA" : stRows ? "Steam" : "DE App");
         addGuess();
       })()]);
     } catch (e) {
@@ -2904,7 +2916,8 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
     if (o.fadd === true || !t.formula) t.fadd = true;  // Standard +; a table saved before it, with a formula, had the whole formula
     // Kept as they were from this browser's own save; a share link never carries them.
     for (const k of ["game", "deOrder", "manual", "shot"]) if (o[k] !== undefined && !o.fromLink) t[k] = o[k];
-    if (["Steam", "Play Store", "BGA"].includes(o.source) && !o.fromLink) t.source = o.source;
+    // "Play Store": the DE App's name in tables saved before it was renamed.
+    if (["Steam", "DE App", "Play Store", "BGA"].includes(o.source) && !o.fromLink) t.source = o.source === "Play Store" ? "DE App" : o.source;
     t.players = o.players.map((q, i) => {
       const r = player(String(q?.name || `Player ${i + 1}`).slice(0, 16), rowNums(q?.now), rowNums(q?.move), FACTIONS.includes(q?.faction) ? q.faction : "");
       const more = moveList(q?.more, 2), alts = Array.isArray(q?.alts) ? q.alts.slice(0, MAX_SERIES - 1).map((a) => moveList(a, 3) || []) : undefined;
