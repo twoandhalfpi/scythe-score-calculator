@@ -1,0 +1,4 @@
+{"note": "BGA player boards (desktop), round 16, cropped to the boards with names, avatars, flags, ratings and clocks painted over", "order": ["Saxony", "Nordic", "Polania"], "players": [
+ {"faction": "Polania", "tier": 1, "stars": 3, "coins": 14, "res": 7},
+ {"faction": "Nordic", "tier": 2, "stars": 1, "coins": 9, "res": 3},
+ {"faction": "Saxony", "tier": 1, "stars": 3, "coins": 9, "res": 0}]}

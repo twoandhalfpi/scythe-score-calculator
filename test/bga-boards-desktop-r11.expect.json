@@ -1,0 +1,4 @@
+{"note": "BGA player boards (desktop), round 11, cropped to the boards with names, avatars, flags, ratings and clocks painted over", "order": ["Rusviet", "Crimea", "Nordic"], "players": [
+ {"faction": "Crimea", "tier": 1, "stars": 4, "coins": 4, "res": 4},
+ {"faction": "Nordic", "tier": 1, "stars": 1, "coins": 5, "res": 4},
+ {"faction": "Rusviet", "tier": 1, "stars": 0, "coins": 6, "res": 2}]}

@@ -1,0 +1,9 @@
+{
+  "note": "BGA player boards (desktop, 2000 px wide screen), round 4, cropped to the boards with names, avatars, flags and ratings painted over: updates tier, stars, coins and resources",
+  "order": ["Saxony", "Nordic", "Polania"],
+  "players": [
+    {"faction": "Polania", "tier": 1, "stars": 0, "coins": 2, "res": 5},
+    {"faction": "Nordic", "tier": 1, "stars": 0, "coins": 7, "res": 4},
+    {"faction": "Saxony", "tier": 1, "stars": 0, "coins": 5, "res": 3}
+  ]
+}

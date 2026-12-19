@@ -1,0 +1,8 @@
+{
+  "note": "BGA Score preview (desktop), round 4, a game with bids, cropped to the table (no player names)",
+  "players": [
+    {"faction": "Saxony", "tier": 1, "stars": 0, "terr": 3, "res": 2, "coins": 5, "bonus": 0, "bid": 8},
+    {"faction": "Nordic", "tier": 1, "stars": 0, "terr": 3, "res": 4, "coins": 7, "bonus": 0, "bid": 0},
+    {"faction": "Polania", "tier": 1, "stars": 0, "terr": 1, "res": 4, "coins": 2, "bonus": 0, "bid": 12}
+  ]
+}
