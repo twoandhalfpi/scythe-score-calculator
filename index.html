@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" href="icons/logo-32.png?v=sigma" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="icons/logo.svg?v=sigma">
 <link rel="apple-touch-icon" href="icons/logo-180.png?v=sigma">
+<!-- ?theme=dark or ?theme=light: that look whatever the device uses (for a site that shows this page inside its own). -->
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}</script>
 <meta name="description" content="A Scythe end-game score calculator that can fill itself from a Scythe: Digital Edition or Board Game Arena screenshot, read with OCR in the browser. Pick the number of players, paste a screenshot or type each player's numbers and what a move changes, and see every score now and after the move, and who would be on top.">
 <style>
 :root{color-scheme:light dark;
