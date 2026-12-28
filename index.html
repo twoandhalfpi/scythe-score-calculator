@@ -9,7 +9,8 @@
 <link rel="icon" type="image/svg+xml" href="icons/logo.svg?v=sigma">
 <link rel="apple-touch-icon" href="icons/logo-180.png?v=sigma">
 <!-- ?theme=dark or ?theme=light: that look whatever the device uses (for a site that shows this page inside its own). -->
-<script>{const t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}</script>
+<!-- ?theme=calculus: dark, in the colours of the Calculus website. ?embed=1: shown inside another page, which is told this page's height. -->
+<script>{const q=new URLSearchParams(location.search),t=q.get("theme"),r=document.documentElement;if(t==="dark"||t==="light")r.dataset.theme=t;if(t==="calculus"){r.dataset.theme="dark";r.dataset.skin="calculus";}if(q.has("embed")&&window.parent!==window)r.dataset.embed="";}</script>
 <meta name="description" content="A Scythe end-game score calculator that can fill itself from a Scythe: Digital Edition or Board Game Arena screenshot, read with OCR in the browser. Pick the number of players, paste a screenshot or type each player's numbers and what a move changes, and see every score now and after the move, and who would be on top.">
 <style>
 :root{color-scheme:light dark;
@@ -18,6 +19,10 @@
   --muted:light-dark(#f4f4f5,#18181b);--pri:var(--ink);--card:light-dark(#f6f7f9,#121214);--page:light-dark(#fff,#0b0b0d);--surface:var(--page);--pri-ink:var(--bg);--gold:light-dark(#a16207,#facc15);
   --up:light-dark(#15803d,#4ade80);--down:light-dark(#b91c1c,#f87171)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* The Calculus website's colours (?theme=calculus). */
+:root[data-skin=calculus]{--bg:#1c1d20;--page:#1c1d20;--card:#25272b;--muted:#25272b;--btn:#2d2f34;--btn-hover:#34363c;--line:#2f3136;--input:#3a3d44;--ring:#6f737b;--ink:#dcdde0;--soft:#8d9199;--gold:#e9a841}
+/* Inside another page (?embed=1): that page scrolls, not this one. */
+:root[data-embed]{scrollbar-gutter:auto;overflow:hidden}:root[data-embed] body{padding-top:4px}
 /* The system font: San Francisco on Apple, Segoe UI on Windows, Roboto on Android. Nothing to download. */
 :root{--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -3078,6 +3083,14 @@ body.glide{transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
   drawAll();
   // Once the page is drawn, its width changes glide (more players or moves ahead) instead of jumping.
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("glide")));
+}
+</script>
+<script>
+// Inside another page (?embed=1): tell it this page's height, so it can show all of it without a scrollbar of its own.
+if (document.documentElement.hasAttribute("data-embed")) {
+  const tell = () => parent.postMessage({ calculator: "height", height: Math.ceil(document.documentElement.scrollHeight) }, "*");
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener("load", tell);
 }
 </script>
 </body>
